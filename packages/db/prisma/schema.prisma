@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Conversation {
+  id        String    @id @default(cuid())
+  title     String    @default("New Chat")
+  mode      String    @default("chat")
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  messages  Message[]
+  metadata  String?
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  role           String
+  content        String
+  toolCalls      String?
+  toolResults    String?
+  tokens         Int?
+  model          String?
+  createdAt      DateTime     @default(now())
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+}
+
+model Memory {
+  id         String    @id @default(cuid())
+  type       String    @default("fact")
+  title      String
+  content    String
+  tags       String    @default("[]")
+  vectorId   String?
+  importance Int       @default(5)
+  source     String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  expiresAt  DateTime?
+}
+
+model Resume {
+  id        String   @id @default(cuid())
+  name      String
+  category  String
+  content   String
+  filePath  String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model JobApplication {
+  id          String   @id @default(cuid())
+  company     String
+  role        String
+  status      String   @default("applied")
+  url         String?
+  salary      String?
+  notes       String?
+  resumeId    String?
+  coverLetter String?
+  appliedAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Task {
+  id          String    @id @default(cuid())
+  title       String
+  description String?
+  status      String    @default("pending")
+  priority    String    @default("medium")
+  dueDate     DateTime?
+  tags        String    @default("[]")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model FileRecord {
+  id        String   @id @default(cuid())
+  name      String
+  path      String   @unique
+  type      String
+  size      Int      @default(0)
+  summary   String?
+  tags      String   @default("[]")
+  vectorId  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  action    String
+  details   String   @default("{}")
+  approved  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Settings {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}

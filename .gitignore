@@ -1,0 +1,147 @@
+# ╔══════════════════════════════════════════════════════════════════════════╗
+# ║  Prince Jarvis — .gitignore                                             ║
+# ║  Public open-source safe. Covers monorepo root + all sub-packages.      ║
+# ╚══════════════════════════════════════════════════════════════════════════╝
+
+# ── Dependencies ──────────────────────────────────────────────────────────────
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# ── Next.js ───────────────────────────────────────────────────────────────────
+**/.next/
+**/out/
+
+# ── Build Outputs ─────────────────────────────────────────────────────────────
+**/dist/
+**/build/
+**/*.tsbuildinfo
+**/next-env.d.ts
+
+# ── Test Coverage ─────────────────────────────────────────────────────────────
+**/coverage/
+**/.nyc_output/
+
+# ── Secrets & Environment Variables ──────────────────────────────────────────
+# Never commit real env files. Use .env.example as the template.
+.env
+.env.local
+.env.development
+.env.production
+.env.staging
+.env.*.local
+**/.env
+**/.env.local
+**/.env.development
+**/.env.production
+**/.env.staging
+**/.env.*.local
+
+# ── Databases ────────────────────────────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-shm
+*.db-wal
+# Prisma SQLite in-memory artifact
+**/prisma/:memory:
+
+# ── Runtime Data Directories ──────────────────────────────────────────────────
+# Directory structure is preserved via .gitkeep files; data files are excluded.
+data/db/
+data/uploads/*
+data/exports/*
+data/generated-images/*
+data/resumes/*
+data/vectors/*
+!data/uploads/.gitkeep
+!data/exports/.gitkeep
+!data/generated-images/.gitkeep
+!data/resumes/.gitkeep
+!data/vectors/.gitkeep
+# Web app runtime data (SQLite used during dev/test)
+apps/web/data/
+apps/data/
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-debug.log*
+
+# ── OS Files ─────────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# ── IDE & Editor ─────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# ── Claude Code (local AI assistant config — not for public repos) ────────────
+.claude/
+
+# ── Temporary & Backup Files ─────────────────────────────────────────────────
+*.bak
+*.tmp
+*.temp
+*.orig
+*.rej
+
+# ── Certificates & Keys ──────────────────────────────────────────────────────
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# ── Python (voice-server) ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+*.egg
+.venv/
+venv/
+env/
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+.python-version
+
+# ── Vercel ───────────────────────────────────────────────────────────────────
+.vercel
+
+# ── Docker ───────────────────────────────────────────────────────────────────
+# Keep docker-compose.yml but exclude runtime volumes
+docker-volumes/
+
+# ── Misc ──────────────────────────────────────────────────────────────────────
+*.tgz
+*.tar.gz
+*.zip
+.cache/

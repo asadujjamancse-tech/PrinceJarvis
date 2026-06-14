@@ -1,0 +1,337 @@
+@import "tailwindcss";
+
+/* ========================================================
+   THEME: DARK (default)
+   ======================================================== */
+:root,
+[data-theme="dark"] {
+  --bg-primary:    #0d0d14;
+  --bg-secondary:  #13131e;
+  --bg-tertiary:   #1c1c2e;
+  --bg-card:       #181828;
+  --bg-elevated:   #222236;
+  --bg-hover:      #1e1e30;
+
+  --text-primary:  #eaeaf6;
+  --text-secondary:#a0a0c0;
+  --text-muted:    #5a5a78;
+
+  --border:        #242438;
+  --border-soft:   #1e1e2e;
+
+  --accent:        #7c6af7;
+  --accent-2:      #06c8d4;
+  --accent-warm:   #f59e42;
+  --accent-red:    #f43f5e;
+  --accent-green:  #34d399;
+
+  --accent-soft:   rgba(124,106,247,0.12);
+  --accent-glow:   rgba(124,106,247,0.25);
+
+  --shadow-sm:     0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md:     0 4px 16px rgba(0,0,0,0.5);
+  --shadow-lg:     0 8px 32px rgba(0,0,0,0.6);
+
+  --glass:         rgba(255,255,255,0.03);
+  --glass-border:  rgba(255,255,255,0.07);
+
+  --scrollbar:     #242438;
+  --scrollbar-hover: #333350;
+}
+
+/* ========================================================
+   THEME: LIGHT
+   ======================================================== */
+[data-theme="light"] {
+  --bg-primary:    #f4f4fb;
+  --bg-secondary:  #ffffff;
+  --bg-tertiary:   #ededf8;
+  --bg-card:       #ffffff;
+  --bg-elevated:   #f8f8fe;
+  --bg-hover:      #f0f0fa;
+
+  --text-primary:  #1a1a30;
+  --text-secondary:#4a4a6a;
+  --text-muted:    #9090b0;
+
+  --border:        #e4e4f0;
+  --border-soft:   #ededf8;
+
+  --accent:        #6c5ce7;
+  --accent-2:      #00b4c8;
+  --accent-warm:   #f59e0b;
+  --accent-red:    #f43f5e;
+  --accent-green:  #10b981;
+
+  --accent-soft:   rgba(108,92,231,0.10);
+  --accent-glow:   rgba(108,92,231,0.18);
+
+  --shadow-sm:     0 1px 3px rgba(100,100,150,0.08);
+  --shadow-md:     0 4px 20px rgba(100,100,150,0.12);
+  --shadow-lg:     0 8px 40px rgba(100,100,150,0.16);
+
+  --glass:         rgba(255,255,255,0.7);
+  --glass-border:  rgba(200,200,230,0.4);
+
+  --scrollbar:     #d8d8f0;
+  --scrollbar-hover: #c0c0e0;
+}
+
+/* ========================================================
+   BASE
+   ======================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ========================================================
+   SCROLLBAR
+   ======================================================== */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
+
+/* ========================================================
+   ANIMATIONS
+   ======================================================== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+@keyframes pulse-ring {
+  0%   { transform: scale(0.85); opacity: 1; }
+  100% { transform: scale(2);    opacity: 0; }
+}
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+@keyframes bounce-dot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40%            { transform: scale(1);   opacity: 1;   }
+}
+
+.animate-fade-in      { animation: fadeUp 0.25s ease forwards; }
+.animate-fade-only    { animation: fadeIn 0.2s ease forwards; }
+.animate-slide-in     { animation: slideInLeft 0.25s ease forwards; }
+.cursor-blink         { animation: blink 1s step-end infinite; }
+.animate-pulse-ring   { animation: pulse-ring 1.5s ease-out infinite; }
+.animate-spin-slow    { animation: spinSlow 8s linear infinite; }
+
+/* ========================================================
+   GLASS CARD
+   ======================================================== */
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+/* ========================================================
+   ACCENT GRADIENT TEXT
+   ======================================================== */
+.text-gradient {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ========================================================
+   PROSE / MARKDOWN
+   ======================================================== */
+.prose-jarvis {
+  color: var(--text-primary);
+  max-width: none;
+  line-height: 1.75;
+}
+.prose-jarvis h1,
+.prose-jarvis h2,
+.prose-jarvis h3 {
+  color: var(--accent);
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.prose-jarvis h1 { font-size: 1.25rem; }
+.prose-jarvis h2 { font-size: 1.1rem; }
+.prose-jarvis h3 { font-size: 1rem; }
+.prose-jarvis p  { margin-bottom: 0.875rem; }
+.prose-jarvis strong { color: var(--text-primary); font-weight: 600; }
+.prose-jarvis em     { color: var(--text-secondary); }
+
+.prose-jarvis code {
+  background: var(--bg-tertiary);
+  color: var(--accent);
+  padding: 0.1em 0.4em;
+  border-radius: 6px;
+  font-size: 0.83em;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  border: 1px solid var(--border);
+}
+.prose-jarvis pre {
+  background: var(--bg-tertiary) !important;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  margin: 0.875rem 0;
+  box-shadow: var(--shadow-sm);
+}
+.prose-jarvis pre code {
+  background: none;
+  color: var(--text-primary);
+  padding: 0;
+  font-size: 0.85em;
+  border: none;
+}
+
+.prose-jarvis blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 1rem;
+  color: var(--text-secondary);
+  margin: 0.875rem 0;
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
+  padding: 0.75rem 1rem;
+}
+.prose-jarvis ul,
+.prose-jarvis ol { padding-left: 1.5rem; margin-bottom: 0.875rem; }
+.prose-jarvis li { margin-bottom: 0.35rem; }
+.prose-jarvis a  { color: var(--accent); text-decoration: none; font-weight: 500; }
+.prose-jarvis a:hover { text-decoration: underline; }
+
+.prose-jarvis table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.875rem 0;
+  font-size: 0.875rem;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.prose-jarvis th {
+  background: var(--bg-tertiary);
+  color: var(--accent);
+  padding: 0.5rem 0.875rem;
+  text-align: left;
+  border: 1px solid var(--border);
+  font-weight: 600;
+}
+.prose-jarvis td { padding: 0.5rem 0.875rem; border: 1px solid var(--border); }
+.prose-jarvis tr:nth-child(even) { background: var(--bg-hover); }
+.prose-jarvis hr { border-color: var(--border); margin: 1.25rem 0; }
+
+/* ========================================================
+   BUTTON RESET
+   ======================================================== */
+button { cursor: pointer; border: none; background: none; }
+
+/* ========================================================
+   QUICK ACTION CHIPS
+   ======================================================== */
+.quick-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  font-weight: 500;
+  transition: all 0.18s ease;
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.quick-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+/* ========================================================
+   NAV ICON BUTTON
+   ======================================================== */
+.nav-icon {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s ease;
+  color: var(--text-muted);
+}
+.nav-icon:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+.nav-icon.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ========================================================
+   CONVERSATION CARD
+   ======================================================== */
+.convo-card {
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  transition: all 0.18s ease;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  cursor: pointer;
+}
+.convo-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+.convo-card.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+/* ========================================================
+   INPUT FOCUS RING
+   ======================================================== */
+.chat-input:focus-within {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
